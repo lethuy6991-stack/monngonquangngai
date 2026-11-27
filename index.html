@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gom Order Thực Phẩm Sạch Cuối Tuần</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --accent: #ef6c00;
+            --text: #333;
+            --bg: #f9fafb;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; padding: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 40px; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
+        
+        /* Header */
+        .header { background: var(--primary); color: #fff; padding: 24px 20px; text-align: center; }
+        .header h1 { margin: 0 0 8px; font-size: 22px; }
+        .badge { display: inline-block; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+        
+        /* Section */
+        .section { padding: 20px; border-bottom: 8px solid #f0f2f5; }
+        .section-title { font-size: 18px; font-weight: bold; color: var(--primary); margin: 0 0 15px; display: flex; align-items: center; gap: 8px; }
+        
+        /* Product Card */
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; }
+        .product-info h3 { margin: 0 0 4px; font-size: 16px; }
+        .product-info p { margin: 0; font-size: 13px; color: #666; }
+        .price { font-weight: bold; color: var(--accent); font-size: 15px; margin-top: 4px; }
+        .qty-control { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { width: 32px; height: 32px; border: none; background: var(--primary-light); color: var(--primary); font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        .qty-val { font-weight: bold; min-width: 20px; text-align: center; }
+
+        /* Form */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+        
+        /* Summary Box */
+        .summary-box { background: var(--primary-light); padding: 15px; border-radius: 10px; margin-top: 15px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: var(--primary); border-top: 1px dashed #a5d6a7; padding-top: 8px; margin-top: 8px; }
+        
+        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-submit:hover { background: #1b5e20; }
+
+        /* FAQ */
+        details { border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+        summary { font-weight: 600; cursor: pointer; font-size: 14px; }
+        details p { margin: 8px 0 0; font-size: 13.5px; color: #555; }
+
+        /* Modal kết quả */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #fff; padding: 20px; border-radius: 12px; max-width: 450px; width: 100%; }
+        textarea { width: 100%; height: 140px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 13px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="badge">⏰ Chốt đơn: 17h00 Thứ 5 | Trả hàng: Thứ 7</span>
+        <h1>GOM ORDER THỰC PHẨM SẠCH</h1>
+        <p style="margin:0; font-size: 14px; opacity: 0.9;">Hàng làm mới theo đơn đặt - Tươi ngon chuẩn vị nhà làm</p>
+    </div>
+
+    <!-- Danh sách món -->
+    <div class="section">
+        <div class="section-title">🛒 1. Chọn món bạn muốn đặt</div>
+        
+        <div class="product-item" data-name="Món 1 (VD: Chả bò đặc biệt - 500g)" data-price="160000">
+            <div class="product-info">
+                <h3>Chả bò đặc biệt (500g)</h3>
+                <p>Hút chân không, làm mới sáng Thứ 7</p>
+                <div class="price">160.000đ</div>
+            </div>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+            </div>
+        </div>
+
+        <div class="product-item" data-name="Món 2 (VD: Bánh xèo đúc sẵn - Chục 10 cái)" data-price="55000">
+            <div class="product-info">
+                <h3>Bánh xèo đúc sẵn (Chục 10 cái)</h3>
+                <p>Kèm sẵn nước chấm & rau sống sạch</p>
+                <div class="price">55.000đ</div>
+            </div>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+            </div>
+        </div>
+
+        <div class="product-item" data-name="Món 3 (VD: Cá thu một nắng - 500g)" data-price="145000">
+            <div class="product-info">
+                <h3>Cá thu một nắng (500g)</h3>
+                <p>Cắt khúc giữa, phơi đúng 1 nắng giòn</p>
+                <div class="price">145.000đ</div>
+            </div>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin nhận hàng -->
+    <div class="section">
+        <div class="section-title">📍 2. Thông tin giao hàng (Thứ 7)</div>
+        <div class="form-group">
+            <label>Tên của bạn *</label>
+            <input type="text" id="custName" class="form-control" placeholder="VD: Chị Lan">
+        </div>
+        <div class="form-group">
+            <label>Số điện thoại (Zalo) *</label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="VD: 0905xxxxxx">
+        </div>
+        <div class="form-group">
+            <label>Địa chỉ nhận hàng *</label>
+            <input type="text" id="custAddress" class="form-control" placeholder="Số nhà, tên đường, phường/quận...">
+        </div>
+        <div class="form-group">
+            <label>Khung giờ nhận thuận tiện nhất</label>
+            <select id="custTime" class="form-control">
+                <option value="Sáng Thứ 7 (9h00 - 11h30)">Sáng Thứ 7 (9h00 - 11h30)</option>
+                <option value="Chiều Thứ 7 (14h00 - 17h30)">Chiều Thứ 7 (14h00 - 17h30)</option>
+                <option value="Linh hoạt cả ngày Thứ 7">Linh hoạt cả ngày Thứ 7</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Ghi chú thêm (nếu có)</label>
+            <input type="text" id="custNote" class="form-control" placeholder="VD: Giao giờ hành chính, gọi trước 15p...">
+        </div>
+
+        <div class="summary-box">
+            <div class="summary-row">
+                <span>Tiền hàng tạm tính:</span>
+                <span id="subTotal">0đ</span>
+            </div>
+            <div class="summary-row">
+                <span>Phí ship nội thành (Đồng giá):</span>
+                <span id="shipFee">20.000đ</span>
+            </div>
+            <div style="font-size: 12px; color: #2e7d32; margin-bottom: 5px;">* Miễn phí ship cho đơn từ 300.000đ</div>
+            <div class="total-row">
+                <span>TỔNG CỘNG:</span>
+                <span id="grandTotal">0đ</span>
+            </div>
+        </div>
+
+        <button class="btn-submit" onclick="submitOrder()">XÁC NHẬN ĐẶT ĐƠN</button>
+    </div>
+
+    <!-- Câu hỏi thường gặp -->
+    <div class="section" style="border-bottom: none;">
+        <div class="section-title">❓ 3. Câu hỏi thường gặp</div>
+        <details>
+            <summary>Hàng có sẵn không hay phải đợi cuối tuần?</summary>
+            <p>Shop gom đơn theo tuần và chỉ làm/nhập hàng mới đúng số lượng khách đặt để đảm bảo độ tươi ngon nhất, không bán hàng tồn đông lạnh lâu ngày. Hàng sẽ được giao vào Thứ 7 hàng tuần.</p>
+        </details>
+        <details>
+            <summary>Phí ship được tính như thế nào?</summary>
+            <p>Shop hỗ trợ đồng giá ship nội thành 20.000đ/đơn (do ghép tuyến giao cùng ngày). Đặc biệt <strong>Freeship</strong> cho đơn từ 300.000đ hoặc nhóm khách đặt chung tại cùng một tòa nhà/văn phòng.</p>
+        </details>
+        <details>
+            <summary>Tôi có cần chuyển khoản cọc trước không?</summary>
+            <p>Với đơn dưới 500.000đ, bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản đều được. Đơn trên 500.000đ vui lòng cọc trước 50% để shop giữ hàng nhé.</p>
+        </details>
+        <details>
+            <summary>Nếu hàng giao đến không đảm bảo chất lượng thì sao?</summary>
+            <p>Shop cam kết 1 đổi 1 hoặc hoàn tiền 100% ngay lập tức nếu sản phẩm bị hỏng, chua hoặc không đúng mô tả khi nhận hàng.</p>
+        </details>
+    </div>
+</div>
+
+<!-- Modal hiển thị đơn hàng -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color: var(--primary);">🎉 Tạo đơn thành công!</h3>
+        <p style="font-size: 14px;">Bạn hãy bấm <strong>"Sao chép đơn hàng"</strong> bên dưới và gửi qua Zalo/Messenger cho shop để chốt đơn nhé:</p>
+
