@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gom Order Đặc Sản Quảng Ngãi</title>
-    <script>
-        // 👇 CÀI ĐẶT SỐ ĐIỆN THOẠI ZALO NHẬN ĐƠN NGAY TẠI ĐÂY:
-        var SO_DIEN_THOAI_ZALO = "0905912716";
-    </script>
     <style>
         :root {
             --primary: #2e7d32;
@@ -21,46 +17,38 @@
         body { margin: 0; padding: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
         .container { max-width: 600px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 40px; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
         
-        /* Header */
         .header { background: var(--primary); color: #fff; padding: 24px 20px; text-align: center; }
         .header h1 { margin: 0 0 8px; font-size: 22px; }
         .badge { display: inline-block; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
         
-        /* Section */
         .section { padding: 20px; border-bottom: 8px solid #f0f2f5; }
-        .section-title { font-size: 18px; font-weight: bold; color: var(--primary); margin: 0 0 15px; display: flex; align-items: center; gap: 8px; }
+        .section-title { font-size: 18px; font-weight: bold; color: var(--primary); margin: 0 0 15px; }
         
-        /* Product Card */
         .product-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; }
         .product-info h3 { margin: 0 0 4px; font-size: 16px; }
         .product-info p { margin: 0; font-size: 13px; color: #666; }
         .price { font-weight: bold; color: var(--accent); font-size: 15px; margin-top: 4px; }
-        .qty-control { display: flex; align-items: center; gap: 10px; }
-        .qty-btn { width: 36px; height: 36px; border: none; background: var(--primary-light); color: var(--primary); font-size: 20px; font-weight: bold; border-radius: 8px; cursor: pointer; touch-action: manipulation; }
+        
+        .qty-control { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 38px; height: 38px; border: none; background: var(--primary-light); color: var(--primary); font-size: 20px; font-weight: bold; border-radius: 8px; cursor: pointer; user-select: none; }
         .qty-btn:active { background: #c8e6c9; }
-        .qty-val { font-weight: bold; min-width: 24px; text-align: center; font-size: 16px; }
+        .qty-val { font-weight: bold; min-width: 26px; text-align: center; font-size: 16px; }
 
-        /* Form */
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
         .form-control { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
         
-        /* Summary Box */
         .summary-box { background: var(--primary-light); padding: 15px; border-radius: 10px; margin-top: 15px; }
         .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
         .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: var(--primary); border-top: 1px dashed #a5d6a7; padding-top: 8px; margin-top: 8px; }
         
-        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; touch-action: manipulation; }
-        .btn-submit:active { background: #1b5e20; }
+        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-zalo { width: 100%; padding: 14px; background: var(--zalo); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
 
-        .btn-zalo { width: 100%; padding: 14px; background: var(--zalo); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; display: block; text-align: center; text-decoration: none; }
-
-        /* FAQ */
         details { border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
         summary { font-weight: 600; cursor: pointer; font-size: 14px; }
         details p { margin: 8px 0 0; font-size: 13.5px; color: #555; }
 
-        /* Modal kết quả */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 20px; z-index: 999; }
         .modal-content { background: #fff; padding: 20px; border-radius: 12px; max-width: 450px; width: 100%; }
         textarea { width: 100%; height: 150px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 13px; margin: 10px 0; }
@@ -75,7 +63,6 @@
         <p style="margin:0; font-size: 14px; opacity: 0.9;">Hàng làm mới theo đơn đặt - Tươi ngon chuẩn vị nhà làm</p>
     </div>
 
-    <!-- Danh sách món -->
     <div class="section">
         <div class="section-title">🛒 1. Chọn món bạn muốn đặt</div>
         
@@ -86,9 +73,9 @@
                 <div class="price">160.000đ</div>
             </div>
             <div class="qty-control">
-                <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <button type="button" class="qty-btn btn-minus">-</button>
                 <span class="qty-val">0</span>
-                <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                <button type="button" class="qty-btn btn-plus">+</button>
             </div>
         </div>
 
@@ -99,9 +86,9 @@
                 <div class="price">55.000đ</div>
             </div>
             <div class="qty-control">
-                <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <button type="button" class="qty-btn btn-minus">-</button>
                 <span class="qty-val">0</span>
-                <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                <button type="button" class="qty-btn btn-plus">+</button>
             </div>
         </div>
 
@@ -112,14 +99,13 @@
                 <div class="price">400.000đ</div>
             </div>
             <div class="qty-control">
-                <button type="button" class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                <button type="button" class="qty-btn btn-minus">-</button>
                 <span class="qty-val">0</span>
-                <button type="button" class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                <button type="button" class="qty-btn btn-plus">+</button>
             </div>
         </div>
     </div>
 
-    <!-- Thông tin nhận hàng -->
     <div class="section">
         <div class="section-title">📍 2. Thông tin giao hàng (Thứ 7)</div>
         <div class="form-group">
@@ -162,10 +148,9 @@
             </div>
         </div>
 
-        <button type="button" class="btn-submit" onclick="submitOrder()">XÁC NHẬN ĐẶT ĐƠN</button>
+        <button type="button" id="btnSubmitOrder" class="btn-submit">XÁC NHẬN ĐẶT ĐƠN</button>
     </div>
 
-    <!-- Câu hỏi thường gặp -->
     <div class="section" style="border-bottom: none;">
         <div class="section-title">❓ 3. Câu hỏi thường gặp</div>
         <details>
@@ -182,3 +167,14 @@
         </details>
         <details>
             <summary>Nếu hàng giao đến không đảm bảo chất lượng thì sao?</summary>
+            <p>Shop cam kết 1 đổi 1 hoặc hoàn tiền 100% ngay lập tức nếu sản phẩm bị hỏng, chua hoặc không đúng mô tả khi nhận hàng.</p>
+        </details>
+    </div>
+</div>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color: var(--primary);">🎉 Tạo đơn thành công!</h3>
+        <p style="font-size: 14px; margin-bottom: 8px;">Đơn hàng đã được tạo. Bấm nút màu xanh bên dưới để <strong>tự động sao chép và mở Zalo của shop</strong> để gửi đơn nhé:</p>
+        <textarea id="orderSummaryText" readonly></textarea>
+        <button type="button" id="btnSendZalo" class="btn-zalo">💬 SAO CHÉP & GỬI QUA ZALO SHOP</button>
